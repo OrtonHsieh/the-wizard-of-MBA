@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>綠野仙蹤之 MBA 除了卷以外的事｜團經劇本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#C9A84C;--gold-light:#F0D890;--curtain:#8B1A1A;--stage-dark:#1a1008;--ink:#1C1A17;--parchment:#FAF6EE;--parchment-dark:#F0E8D4}
+html{scroll-behavior:smooth}
+body{background:var(--stage-dark);font-family:'Noto Sans TC',sans-serif;color:var(--parchment);min-height:100vh}
+
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--gold);transition:width .1s;z-index:200}
+
+.header{background:linear-gradient(180deg,#0e0904 0%,var(--stage-dark) 100%);border-bottom:2px solid var(--gold);padding:28px 20px 18px;text-align:center;position:sticky;top:0;z-index:100}
+.curtain-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.curtain{width:36px;height:58px;background:var(--curtain);opacity:.7;border-radius:0 0 50% 50%}
+.title-block{flex:1;padding:0 14px}
+.badge{display:inline-block;background:var(--gold);color:var(--stage-dark);font-size:11px;font-weight:500;padding:3px 12px;border-radius:20px;letter-spacing:1.5px;margin-bottom:8px}
+.main-title{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;color:var(--gold-light);line-height:1.45;margin-bottom:4px}
+.sub-title{font-size:12px;color:#9a8870}
+.cast-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px 12px 0}
+.cpill{display:flex;align-items:center;gap:5px;background:rgba(201,168,76,.12);border:.5px solid rgba(201,168,76,.3);border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer;transition:all .2s;color:#c9b88a;user-select:none}
+.cpill:hover{background:rgba(201,168,76,.22);color:var(--gold-light)}
+.cpill.active{background:rgba(201,168,76,.28);border-color:var(--gold);color:var(--gold-light)}
+
+.acts-nav{display:flex;background:rgba(0,0,0,.4);border-bottom:1px solid rgba(201,168,76,.2);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:99}
+.acts-nav::-webkit-scrollbar{display:none}
+.atab{padding:11px 16px;font-size:12px;color:#8a7a60;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;user-select:none}
+.atab:hover{color:var(--gold-light)}
+.atab.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(201,168,76,.06)}
+
+.script-body{background:var(--parchment);color:var(--ink)}
+.act-sec{display:none}
+.act-sec.active{display:block}
+
+.act-hdr{background:var(--parchment-dark);padding:20px 28px 14px;border-bottom:1px solid #d4c8a8}
+.act-title{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:600;color:#5a3a1a;margin-bottom:4px}
+.act-meta{font-size:12px;color:#8a7060}
+.props-bar{background:#fff8e8;border:.5px solid #d4c090;border-radius:6px;padding:8px 14px;margin:12px 28px 0;font-size:12px;color:#7a6040;display:flex;gap:6px;align-items:flex-start}
+.props-label{color:#5a3a1a;font-weight:500;white-space:nowrap}
+
+.sc{padding:20px 28px 36px}
+.direction{font-size:12.5px;color:#8a6040;font-style:italic;background:#fff4e0;border-left:3px solid #c9a84c;padding:6px 12px;margin:10px 0;border-radius:0 4px 4px 0}
+
+.song-block{background:#f4f0e8;border:.5px solid #c9b888;border-radius:8px;padding:14px 16px;margin:12px 0}
+.song-hdr{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:#8a6040;font-weight:500}
+.sline{font-size:13.5px;line-height:2.1;color:#3a2a18;padding:0 4px}
+.schar{font-size:11px;font-weight:500;color:#6a5030;margin-right:4px;letter-spacing:.3px}
+.sref{font-size:11px;color:#aaa;margin-left:3px}
+
+.db{margin:8px 0;transition:opacity .25s,transform .2s}
+.cname{font-size:11px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
+.db.char-dorothy .cname{color:#d4523a}
+.db.char-tinman .cname{color:#4a90c4}
+.db.char-scarecrow .cname{color:#c4a030}
+.db.char-lion .cname{color:#7a9a40}
+.db.char-wizard .cname{color:#7a4ab0}
+.db.char-narrator .cname{color:#8a6040;font-style:italic}
+.db.char-all .cname{color:#5a5a5a}
+.cline{font-size:14px;line-height:1.8;color:#2a1e10;padding-left:12px}
+.caction{font-size:12px;color:#8a7060;font-style:italic;margin-left:12px;margin-top:2px}
+
+.sdiv{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:#b4a080;font-size:11px;font-weight:500}
+.sdiv::before,.sdiv::after{content:'';flex:1;height:.5px;background:#d4c8a0}
+
+.end-mark{text-align:center;padding:28px;font-family:'Noto Serif TC',serif;color:#8a7060;font-size:14px;border-top:1px solid #d4c8a0}
+
+@media(max-width:600px){
+  .sc{padding:16px 18px 28px}
+  .act-hdr{padding:16px 18px 12px}
+  .props-bar{margin:10px 18px 0}
+  .main-title{font-size:17px}
+  .atab{padding:10px 12px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+
+<div class="header">
+  <div class="curtain-row">
+    <div class="curtain"></div>
+    <div class="title-block">
+      <div class="badge">✦ 團經劇本 ✦</div>
+      <div class="main-title">綠野仙蹤之<br>MBA 除了卷以外的事</div>
+      <div class="sub-title">The Wizard of Oz × MBA Life</div>
+    </div>
+    <div class="curtain"></div>
+  </div>
+  <div class="cast-row">
+    <div class="cpill active" onclick="filterChar('all',this)">👥 所有角色</div>
+    <div class="cpill" onclick="filterChar('dorothy',this)">🌻 桃樂絲</div>
+    <div class="cpill" onclick="filterChar('tinman',this)">🤖 錫樵夫</div>
+    <div class="cpill" onclick="filterChar('scarecrow',this)">🌾 稻草人</div>
+    <div class="cpill" onclick="filterChar('lion',this)">🦁 膽小獅</div>
+    <div class="cpill" onclick="filterChar('wizard',this)">👿 魔王</div>
+    <div class="cpill" onclick="filterChar('narrator',this)">📖 旁白</div>
+  </div>
+</div>
+
+<div class="acts-nav">
+  <div class="atab active" onclick="sw(0,this)">第零幕：開場</div>
+  <div class="atab" onclick="sw(1,this)">第一幕：被迫組隊</div>
+  <div class="atab" onclick="sw(2,this)">第二幕：背叛簡訊</div>
+  <div class="atab" onclick="sw(3,this)">第三幕：凌晨崩潰</div>
+  <div class="atab" onclick="sw(4,this)">第四幕：最終發表</div>
+  <div class="atab" onclick="sw(5,this)">第五幕：畢業典禮</div>
+</div>
+
+<div class="script-body">
+
+<!-- 第零幕 -->
+<div class="act-sec active" id="a0">
+  <div class="act-hdr">
+    <div class="act-title">第零幕：開場</div>
+    <div class="act-meta">四人各自坐在座位上，各自唱出歌詞</div>
+  </div>
+  <div class="props-bar"><span class="props-label">🎭 道具：</span>桌椅 ×4、履歷、成績單、手機等</div>
+  <div class="sc">
+    <div class="song-block">
+      <div class="song-hdr">🎵 <a href="https://www.youtube.com/watch?v=ENkfNb1I0jc&list=RDENkfNb1I0jc&start_radio=1" target="_blank" style="color:#c9a84c;text-decoration:none;border-bottom:1px solid rgba(201,168,76,.4);">Popular</a>（約 00:00–00:20，正常或 0.8× 速）</div>
+      <div class="sline"><span class="schar">一起：</span>popular? I'm gonna be popular?</div>
+      <div class="sline"><span class="schar">桃樂絲：</span>我想要拿到 offer <span class="sref">(I'll teach you the proper ploys)</span></div>
+      <div class="sline"><span class="schar">錫樵夫：</span>我要高 GPA <span class="sref">(when you talk to boys)</span></div>
+      <div class="sline"><span class="schar">稻草人（小聲）：</span>我想要全歐趴 <span class="sref">（我不是商管背景…）(Little ways to flirt and flounce)</span></div>
+      <div class="sline"><span class="schar">膽小獅：</span>我想要獨當一面 <span class="sref">（跳脫二代、靠爸族標籤）(I'll show you what shoes to wear!)</span></div>
+      <div class="sline"><span class="schar">一起：</span>來到 MBA <span class="sref">(How to fix your hair!)</span></div>
+      <div class="sline"><span class="schar">一起：</span>我們都想要變更優秀 <span class="sref">(Everything that really counts to be)</span></div>
+      <div class="sline"><span class="schar">一起：</span>popular / I wanna be popular</div>
+    </div>
+    <div class="direction">△ 唱到一半被畢業證書魔王打斷</div>
+  </div>
+</div>
+
+<!-- 第一幕 -->
+<div class="act-sec" id="a1">
+  <div class="act-hdr">
+    <div class="act-title">第一幕：被迫組隊</div>
+    <div class="act-meta">隨機抽籤，四人同生共死</div>
+  </div>
+  <div class="props-bar"><span class="props-label">🎭 道具：</span>桌椅、筆電 ×4（用真的筆電或做道具）</div>
+  <div class="sc">
+    <div class="direction">△ 螢幕上瞬間跳出「MBA 終極畢業專案：企業實務轉型」的血紅大字</div>
+    <div class="db char-wizard">
+      <div class="cname">畢業證書魔王（廣播）</div>
+      <div class="cline">各位同學請注意！本學期最終專案即將開始。規則很簡單，隨機抽籤組隊，全組同生共死。只要有一人不及格，全組將扣留畢業證書，取消實習推薦！</div>
+    </div>
+    <div class="direction">△ 抽籤結果，第一組：桃樂絲、錫樵夫、稻草人及膽小獅為一組</div>
+    <div class="direction">△ 四人同時驚呼（四個人不同叫法）</div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">什麼？取消實習推薦？我都進企研所了，當然要拚外商、顧問、MA，不然我這兩年到底在幹嘛？</div>
+    </div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">全組共生死？那我的 GPA 4.3 怎麼辦？我可不能因為別人失誤失敗（生鏽）。</div>
+    </div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">我……我不是商管背景，大家在討論個案的時候我已經覺得自己慢半拍了……現在還要全組一起被評分喔？</div>
+    </div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">我家裡是真的有企業要接，但我來企研所，不只是想拿學歷回去交差……呃……大家先冷靜下來，我請大家吃 Uber eats 好了啦。先吃飯，事情就會變好了。</div>
+    </div>
+    <div class="direction">△ 桃樂絲站起來，拿出筆電</div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">Okay～（ABC 口吻＋拍手兩下）大家，既然我們被分到同一組，那就不要浪費時間了，我來當隊長。膽小獅，你不是企業二代嗎？跟你們家拿一下產業的資料應該很容易吧，就由你提供產業資料；錫樵夫，你負責資料分析；稻草人……你先幫大家統整格式。</div>
+    </div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">可……可是我也想試著想策略……</div>
+      <div class="caction">△ 小聲地說，面露委屈</div>
+    </div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">策略？你先把簡報字型統一好吧。</div>
+      <div class="caction">△ 輕蔑一笑</div>
+    </div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">對對對，先聽隊長的，大家趕快做完就好。</div>
+    </div>
+    <div class="db char-narrator">
+      <div class="cname">旁白</div>
+      <div class="cline">剛組成的團隊表面和氣，實際上每個人都帶著自己的恐懼。真正的風暴，才剛開始。</div>
+    </div>
+    <div class="direction">△ 轉場：四人各自打開電腦假裝忙碌</div>
+  </div>
+</div>
+
+<!-- 第二幕 -->
+<div class="act-sec" id="a2">
+  <div class="act-hdr">
+    <div class="act-title">第二幕：黑森林裡的背叛簡訊</div>
+    <div class="act-meta">討論室，四人忙著做簡報，氣氛焦躁</div>
+  </div>
+  <div class="props-bar"><span class="props-label">🎭 道具：</span>筆電 ×4、手機 ×4（手機簡訊聲直接放音效）</div>
+  <div class="sc">
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">這些資料分析起來根本不合理。我們的策略跟現實完全脫節。</div>
+    </div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">先不要想那麼多，教授要看的就是架構完整、格式漂亮、結論明確。</div>
+    </div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">可是，如果這個方案在真實企業裡不可行，那我們是不是應該重新想？</div>
+    </div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">現在重想？你知道我們剩幾天嗎？</div>
+    </div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">其實……我家工廠遇過類似問題，但這種 solution 好像不太可能落地。</div>
+    </div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">那你剛剛怎麼不早說？</div>
+      <div class="caction">△ 面露不悅，有些不耐煩</div>
+    </div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">沒有啦，我只是隨便講講。聽隊長的就好。</div>
+      <div class="caction">△ 立刻縮回去</div>
+    </div>
+    <div class="direction">△ 突然，四人的手機同時響起</div>
+    <div class="db char-narrator">
+      <div class="cname">旁白</div>
+      <div class="cline">就在團隊開始動搖時，畢業證書魔王出手了。</div>
+    </div>
+    <div class="db char-wizard">
+      <div class="cname">畢業證書魔王（簡訊）</div>
+      <div class="cline">本專案開啟互評機制。只要你密報進度落後的隊友，你個人即可確保拿到 A，並獲得外商實習推薦，不必承擔全組風險。</div>
+    </div>
+    <div class="song-block">
+      <div class="song-hdr">🎵 <a href="https://www.youtube.com/watch?v=ENkfNb1I0jc&list=RDENkfNb1I0jc&start_radio=1" target="_blank" style="color:#c9a84c;text-decoration:none;border-bottom:1px solid rgba(201,168,76,.4);">Popular 00:31</a>（誘惑段落）</div>
+      <div class="sline"><span class="schar">桃樂絲：</span>千萬別怪我真的對你狠下心 <span class="sref">(don't be offended by my frank analysis)</span></div>
+      <div class="sline"><span class="schar">錫樵夫：</span>我只是想繼續維持我的好成績 <span class="sref">(think of it as personality dailysis)</span></div>
+      <div class="sline"><span class="schar">稻草人：</span>你們不會想真的寄出檢舉信 <span class="sref">(Now that I've chosen to become a Pal a sister)</span></div>
+      <div class="sline"><span class="schar">稻草人：</span>你怎麼能夠拋棄你的隊友 <span class="sref">(and advisor, There's nobody wiser!)</span></div>
+      <div class="sline"><span class="schar">桃樂絲、錫樵夫：</span>that really help me Popular! <span class="sref">(Not when it comes to Popular!)</span></div>
+      <div class="sline"><span class="schar">桃樂絲、錫樵夫：</span>I want to be popular <span class="sref">(I know about popular)</span></div>
+      <div class="sline"><span class="schar">畢業證書魔王：</span>And with an assist from me / To be who you'll be / 你能得到你想要的</div>
+      <div class="sline"><span class="schar">桃樂絲、錫樵夫：</span>Well / There's nothing that can stop me / From becoming popu-ler... lar</div>
+      <div class="sline"><span class="schar">桃樂絲、錫樵夫：</span>La la, la la! <span class="sref">（唱到一半被膽小獅打斷）</span></div>
+    </div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">好了好了，大家不要吵。我們就照原本的做，有交就好。</div>
+    </div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">所以就算錯了，也要一起假裝沒看到嗎？</div>
+    </div>
+    <div class="direction">△ 全場沉默</div>
+    <div class="db char-narrator">
+      <div class="cname">旁白</div>
+      <div class="cline">此時，每個人都害怕失去自己的利益、開始懷疑彼此，也開始放棄說真話。</div>
+    </div>
+    <div class="direction">△ 轉場：PPT 呈現時鐘快速變化或白天到黑夜，加上人物快速動作</div>
+  </div>
+</div>
+
+<!-- 第三幕 -->
+<div class="act-sec" id="a3">
+  <div class="act-hdr">
+    <div class="act-title">第三幕：凌晨三點的崩潰</div>
+    <div class="act-meta">討論室深夜，桌上散亂著咖啡、電腦、簡報紙</div>
+  </div>
+  <div class="props-bar"><span class="props-label">🎭 道具：</span>筆電 ×4、咖啡（道具或超商咖啡杯）、簡報紙</div>
+  <div class="sc">
+    <div class="direction">△ 桃樂絲瘋狂打字；錫樵夫算模型分析資料；稻草人坐在角落顯得落寞；膽小獅忙著滑 Uber eats</div>
+    <div class="direction">△ 突然，桃樂絲的筆電黑掉</div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">不是吧！！！我的螢幕黑掉了！！！</div>
+    </div>
+    <div class="direction">△ 背景聲音：您的免費 FREE 模型額度已用完，請升級。</div>
+    <div class="direction">△ 全場安靜 2 秒</div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">……連 AI 都放棄我們了。</div>
+    </div>
+    <div class="direction">△ 桃樂絲終於崩潰</div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">我受夠了！我真的不知道怎麼辦！我一直以為只要我夠強、履歷夠漂亮，就能拿到我想要的東西。可是我現在才發現，我不知道怎麼帶團隊、怎麼團隊合作……我只是把你們都當成我的墊腳石罷了。</div>
+    </div>
+    <div class="direction">△ 稻草人抬頭</div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">其實……雖然我順利進到 MBA 就讀，但我每天都覺得自己不屬於這裡。你們講財務、講策略、講顧問框架，我都不知道……我也害怕如果我一開口，就會覺得自己格格不入。</div>
+    </div>
+    <div class="direction">△ 錫樵夫慢慢把筆電放下，略顯尷尬，但隨即真誠地說</div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">對不起大家……其實我剛剛真的在寫檢舉信。我不是討厭你們，我只是真的很怕失敗。很怕只要成績沒達標，就是證明我不夠好。</div>
+    </div>
+    <div class="direction">△ 膽小獅把手機收起來</div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">那我也說實話吧。我一眼就看出這報告跟現實脫節，但我怕我不管說什麼都會被大家貼上富二代標籤，而不是靠我自己的能力。</div>
+    </div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">那你覺得怎麼改比較好？</div>
+    </div>
+    <div class="direction">△ 膽小獅站起來</div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">先不要再寫那些漂亮但沒人做得到的方案了！我們先從找到實務上的痛點開始，再一步一步想出可以執行的解法。</div>
+    </div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">那我可以重新整理資料，分析成本、風險和執行可行性。</div>
+    </div>
+    <div class="direction">△ 稻草人眼神亮起</div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">我可以負責把這些故事講清楚！不是只放數字，而是讓大家看懂為什麼這個方案真的能解決問題！</div>
+    </div>
+    <div class="direction">△ 桃樂絲深呼吸，露出堅決的眼神</div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">好。那就讓我們重新開始吧！</div>
+    </div>
+    <div class="direction">△ 四人互相看了一眼，確定了彼此的決心，開始動工與互相討論</div>
+    <div class="db char-narrator">
+      <div class="cname">旁白</div>
+      <div class="cline">從這一刻開始，他們不再只是同組同學，而是彼此信任的夥伴、也成為了真正的團隊。</div>
+    </div>
+    <div class="direction">△ 轉場：PPT 切成發表場景</div>
+  </div>
+</div>
+
+<!-- 第四幕 -->
+<div class="act-sec" id="a4">
+  <div class="act-hdr">
+    <div class="act-title">第四幕：最終發表</div>
+    <div class="act-meta">簡報現場，四人站成一排</div>
+  </div>
+  <div class="props-bar"><span class="props-label">🎭 道具：</span>簡報、畢業證書魔王的印章＆畢業證書 ×2、推薦信 ×2</div>
+  <div class="sc">
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">我們這次的專案主題是期望能提出一個真正能落地的企業轉型方案，不再只是流於形式。</div>
+    </div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">我們從現實的痛點出發，重新檢視企業在跨國營運中實際會遇到的各種困難。</div>
+    </div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">接著，我們進行資料分析，評估不同階段導入方案的成本、風險與執行可行性。</div>
+    </div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">最後，我們用使用者思維的方式，讓策略不再只是數字，而是能被理解、被執行、也能被挑戰的解法。</div>
+    </div>
+    <div class="direction">△ 四人一起鞠躬。掌聲響起。燈光變暗——畢業證書魔王登場，手拿巨大印章</div>
+    <div class="db char-wizard">
+      <div class="cname">畢業證書魔王</div>
+      <div class="cline">精彩，真精彩！可是，你們的格式不符合傳統標準。你們挑戰了體制，也挑戰了我！</div>
+    </div>
+    <div class="direction">△ 四人緊張</div>
+    <div class="db char-wizard">
+      <div class="cname">畢業證書魔王</div>
+      <div class="cline">不過，我願意給你們一個機會。現在我手上只有兩張直接畢業證書。桃樂絲、錫樵夫，你們兩個 Elite 只要簽字，把失敗責任推給稻草人和膽小獅，我就讓你們畢業，還附贈推薦信。</div>
+    </div>
+    <div class="direction">△ 稻草人低下頭。膽小獅握緊拳頭。魔王看向桃樂絲</div>
+    <div class="db char-wizard">
+      <div class="cname">畢業證書魔王</div>
+      <div class="cline">桃樂絲，你不是最想進外商嗎？一張推薦信，可以讓你少奮鬥很多年。</div>
+    </div>
+    <div class="direction">△ 桃樂絲沉默，然後慢慢開口</div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">不用了。外商實習我會靠自己投，但我的團隊，一個都不能少。</div>
+    </div>
+    <div class="db char-wizard">
+      <div class="cname">畢業證書魔王</div>
+      <div class="cline">錫樵夫，你不是最怕 GPA 不完美嗎？你真的要為了他們冒險？</div>
+    </div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">沒有這群夥伴，GPA 4.3 也只是冰冷的數字。</div>
+    </div>
+    <div class="db char-wizard">
+      <div class="cname">畢業證書魔王</div>
+      <div class="cline">那你呢？家族企業接班人。你不怕延畢回家被笑嗎？</div>
+    </div>
+    <div class="direction">△ 膽小獅站到最前面</div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">我怕。但我更怕自己一輩子只會逃避。我要回家接班，需要的不是一張逼我背叛夥伴的紙，而是帶領企業改變的真本事！</div>
+    </div>
+    <div class="direction">△ 畢業證書魔王退後一步。稻草人抬頭，看著魔王</div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">畢業證書魔王，你聽好了。畢業證書只是我們求學過程中的一張紙，不該成為我們出賣靈魂、背叛夥伴的理由。</div>
+    </div>
+    <div class="direction">△ 四人一起往前一步</div>
+    <div class="db char-all">
+      <div class="cname">四人齊聲</div>
+      <div class="cline">我們選擇合作，不選擇背叛！</div>
+    </div>
+    <div class="direction">△ 燈光閃爍。魔王手上的印章掉落。魔王聲音變弱</div>
+    <div class="db char-wizard">
+      <div class="cname">畢業證書魔王</div>
+      <div class="cline">原來……你們已經找到答案了。證書、成績從來不是終點。你們找回的智慧、愛心、勇氣與領導力，才是 MBA 真正的寶藏。</div>
+    </div>
+    <div class="direction">△ 魔王退場。燈光轉亮。轉場：PPT 切成畢業典禮</div>
+  </div>
+</div>
+
+<!-- 第五幕 -->
+<div class="act-sec" id="a5">
+  <div class="act-hdr">
+    <div class="act-title">第五幕：畢業典禮</div>
+    <div class="act-meta">四人穿碩士服，手拿畢業證書，用不同的姿勢坐在地上</div>
+  </div>
+  <div class="props-bar"><span class="props-label">🎭 道具：</span>學/碩士服（可有可無）、畢業證書 ×4</div>
+  <div class="sc">
+    <div class="db char-narrator">
+      <div class="cname">旁白</div>
+      <div class="cline">兩年後，他們終於站在畢業典禮上。手上的證書是真的，但比證書更真實的，是他們一路走來的改變。</div>
+    </div>
+    <div class="direction">△ 桃樂絲看著證書</div>
+    <div class="song-block">
+      <div class="song-hdr">🎵 <a href="https://www.youtube.com/watch?v=vDuBWmYBCwE&t=79s" target="_blank" style="color:#c9a84c;text-decoration:none;border-bottom:1px solid rgba(201,168,76,.4);">長版 Popular</a>（1:20–1:48，Reprise）</div>
+      <div class="sline"><span class="schar">一起：</span>popular！now we are popular <span class="sref">(Popular! I know about popular)</span></div>
+      <div class="sline"><span class="schar">桃樂絲：</span>我成功拿到 offer <span class="sref">(And with an assist from me)</span></div>
+      <div class="sline"><span class="schar">錫樵夫：</span>不 care 成績 <span class="sref">(To be who you'll be)</span></div>
+      <div class="sline"><span class="schar">稻草人、膽小獅：</span>讓我們變得有實力 <span class="sref">(Instead of dreaming who you were)</span></div>
+      <div class="sline"><span class="schar">一起：</span>There's nothing that can stop us / From becoming popu-ler / lala lala</div>
+      <div class="sline"><span class="schar">一起：</span>我們現在都變成更加優秀的自己 <span class="sref">(pop-you-lar!)</span></div>
+    </div>
+    <div class="direction">△ 音樂：spring now（10cm）從 00:00 開始，結束依照該幕時間決定</div>
+    <div class="direction">△ 稻草人講完，看著天空，突然有些感觸</div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">（轉向錫樵夫）欸，我們未來變成高級大人、開始拼命賺錢，會不會就忘記我們現在這種……振奮的感覺了啊？</div>
+    </div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">（推了推眼鏡，抬頭）你抬頭看一下天空的星星。</div>
+    </div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">（認真看了看）呃……現在是白天，我什麼都沒看到。</div>
+    </div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">（冷靜）那這代表星星不存在嗎？</div>
+    </div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">（愣一下）嗯嗯哎呦！！！我看到好漂亮的星星</div>
+    </div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">哎呦錫樵夫～你不一樣了，終於不是只在那邊算財務模型</div>
+    </div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">不過，錫樵夫說的有道理，就像我們以為自己沒有智慧、沒有心、沒有勇氣，但其實……我覺得自己比想像中勇敢。</div>
+    </div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">沒錯，看不見的東西，不代表他不存在吧。</div>
+    </div>
+    <div class="direction">△ 四人相視，隨即一笑，呈現對過去沒自信的自己的釋懷。從坐著改回站起來</div>
+    <div class="db char-dorothy">
+      <div class="cname">桃樂絲</div>
+      <div class="cline">我們曾經以為，拿到外商實習、拿到漂亮履歷，就是成功。</div>
+    </div>
+    <div class="db char-tinman">
+      <div class="cname">錫樵夫</div>
+      <div class="cline">也曾經以為，只要分數夠高，就能證明自己的價值。但後來才發現，分數不是全部。</div>
+    </div>
+    <div class="db char-lion">
+      <div class="cname">膽小獅</div>
+      <div class="cline">學歷不是全部，只是我成長的證明</div>
+    </div>
+    <div class="db char-scarecrow">
+      <div class="cname">稻草人</div>
+      <div class="cline">背景不是限制，而是我帶來不同觀點的起點。</div>
+    </div>
+    <div class="db char-all">
+      <div class="cname">四人一起</div>
+      <div class="cline">真正重要的，是我們在追求目標的過程中，找回了智慧、愛心、勇氣，以及願意彼此成就的團隊精神。</div>
+    </div>
+    <div class="direction">△ 四人舉起畢業證書</div>
+    <div class="end-mark">
+      ────────────四人鞠躬謝幕────────────<br>
+      <span style="font-size:11px;display:block;margin-top:8px;">感謝所有觀眾與演員的參與 ✦</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- end script-body -->
+
+<script>
+function sw(idx, el) {
+  document.querySelectorAll('.act-sec').forEach((s,i) => s.classList.toggle('active', i===idx));
+  document.querySelectorAll('.atab').forEach((t,i) => t.classList.toggle('active', i===idx));
+}
+function filterChar(char, el) {
+  document.querySelectorAll('.cpill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const map = {dorothy:'char-dorothy',tinman:'char-tinman',scarecrow:'char-scarecrow',lion:'char-lion',wizard:'char-wizard',narrator:'char-narrator'};
+  document.querySelectorAll('.db').forEach(b => {
+    b.style.opacity = (char==='all' || b.classList.contains(map[char])) ? '1' : '0.15';
+  });
+}
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('prog').style.width = Math.min(pct,100)+'%';
+});
+</script>
+</body>
+</html>
